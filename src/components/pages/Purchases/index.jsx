@@ -127,7 +127,7 @@ const Purchases = () => {
 
   return (
     <div className="shell py-8 sm:py-10">
-      <h1 className="rule-accent font-display text-3xl font-bold tracking-tight text-ink">
+      <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
         {t('Purchases.Title')}
       </h1>
 
@@ -143,9 +143,21 @@ const Purchases = () => {
         <ul className="mt-8 flex flex-col gap-8">
           {rows.map(order => (
             <li key={order.id} id={`order-${order.id}`}>
-              <p className="tabular text-sm text-faint">
-                {t('Purchases.OrderNumber', { id: order.id })} · {formatDate(order.createdAt, language)}
-              </p>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <p className="tabular text-sm text-muted">
+                  <span className="font-semibold text-ink">{t('Purchases.OrderNumber', { id: order.id })}</span>
+                  {' · '}
+                  {formatDate(order.createdAt, language)}
+                </p>
+                {order.total != null && (
+                  <p className="tabular text-sm text-muted">
+                    {t('Purchases.OrderTotal')}{' '}
+                    <span className="font-display text-lg font-semibold text-ink">
+                      {formatMoney(order.total, order.currency)}
+                    </span>
+                  </p>
+                )}
+              </div>
 
               {/* One card per seller. An order that reached four people is four
                   agreements, each with its own answer and its own way out. */}
@@ -154,7 +166,7 @@ const Purchases = () => {
                   const status = statusOf(t, part.status)
 
                   return (
-                    <li key={part.id} className="panel p-5">
+                    <li key={part.id} className="panel p-5 sm:p-6">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                         {part.shop ? (
                           <ShopLogo shop={part.shop} size="sm" />
@@ -171,46 +183,14 @@ const Purchases = () => {
                               {status.label}
                             </span>
                           </div>
-                          <p className="tabular mt-1 text-sm text-muted">
-                            {formatMoney(part.subtotal, order.currency)}
-                          </p>
                         </div>
 
-                        {BUYER_MAY_CANCEL.includes(part.status) && (
-                          <Button.Action
-                            variant="ghost" color="danger" size="sm"
-                            onClick={() => setCancelling({ orderId: order.id, part })}
-                          >
-                            {t('Purchases.CancelAction')}
-                          </Button.Action>
-                        )}
-
-                        {/* The buyer's own way to close it. Without this the
-                            seller decided whether they could ever be rated. */}
-                        {part.status === 'confirmed' && (
-                          <Button.Action
-                            variant="outline" color="neutral" size="sm"
-                            onClick={() => setReceiving({ orderId: order.id, part })}
-                          >
-                            {t('Purchases.MarkReceived')}
-                          </Button.Action>
-                        )}
-
-                        {part.status === 'delivered' && (
-                          said.ratedParts.includes(part.id) ? (
-                            <span className="text-sm text-faint">{t('Ratings.Rate.Done')}</span>
-                          ) : (
-                            <Button.Action
-                              variant="outline" size="sm"
-                              onClick={() => setRating({ target: 'seller', partId: part.id })}
-                            >
-                              {t('Ratings.Rate.Seller')}
-                            </Button.Action>
-                          )
-                        )}
+                        <p className="tabular font-display text-xl font-semibold tracking-tight text-ink">
+                          {formatMoney(part.subtotal, order.currency)}
+                        </p>
                       </div>
 
-                      <ul className="mt-4 flex flex-col gap-1.5 border-t border-line pt-4">
+                      <ul className="mt-5 flex flex-col gap-2 border-t border-line pt-5">
                         {part.items?.map(item => (
                           <li key={item.id} className="tabular flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
                             <span className="min-w-0 text-ink">
@@ -294,6 +274,45 @@ const Purchases = () => {
 
                       {status.note && (
                         <p className="mt-3 text-sm leading-relaxed text-muted">{status.note}</p>
+                      )}
+
+                      {(BUYER_MAY_CANCEL.includes(part.status) ||
+                        part.status === 'confirmed' ||
+                        part.status === 'delivered') && (
+                        <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
+                          {BUYER_MAY_CANCEL.includes(part.status) && (
+                            <Button.Action
+                              variant="ghost" color="danger" size="sm"
+                              onClick={() => setCancelling({ orderId: order.id, part })}
+                            >
+                              {t('Purchases.CancelAction')}
+                            </Button.Action>
+                          )}
+
+                          {/* The buyer's own way to close it. Without this the
+                              seller decided whether they could ever be rated. */}
+                          {part.status === 'confirmed' && (
+                            <Button.Action
+                              variant="outline" color="neutral" size="sm"
+                              onClick={() => setReceiving({ orderId: order.id, part })}
+                            >
+                              {t('Purchases.MarkReceived')}
+                            </Button.Action>
+                          )}
+
+                          {part.status === 'delivered' && (
+                            said.ratedParts.includes(part.id) ? (
+                              <span className="text-sm text-faint">{t('Ratings.Rate.Done')}</span>
+                            ) : (
+                              <Button.Action
+                                variant="outline" size="sm"
+                                onClick={() => setRating({ target: 'seller', partId: part.id })}
+                              >
+                                {t('Ratings.Rate.Seller')}
+                              </Button.Action>
+                            )
+                          )}
+                        </div>
                       )}
                     </li>
                   )
