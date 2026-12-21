@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { Public } from '../components/layouts'
 import Protected from '../components/shared/Protected'
 import Access from '../components/pages/Access'
+import Recover from '../components/pages/Recover'
 import Cart from '../components/pages/Cart'
 import Account from '../components/pages/Account'
 import Dashboard from '../components/pages/Dashboard'
@@ -41,6 +42,7 @@ const router = createBrowserRouter([
       { path: '/shops', element: <Shops /> },
       { path: '/s/:slug', element: <Shop /> },
       { path: '/access', element: <Access /> },
+      { path: '/recover', element: <Recover /> },
       { path: '/account', element: <Protected><Account /></Protected> },
       // Public on purpose: its main call to action for a signed-out visitor is
       // to create an account, which a guard would make unreachable.

@@ -166,6 +166,12 @@ const Access = ({ mode = 'login' }) => {
               })}
             />
 
+            {!creating && (
+              <Link to="/recover" className="-mt-2 self-end text-sm text-link hover:underline">
+                {t('Access.Forgot')}
+              </Link>
+            )}
+
             <Button.Action type="submit" full loading={isSubmitting} className="mt-1">
               {creating ? t('Access.CreateAccount') : t('Header.Account.SignIn')}
             </Button.Action>
