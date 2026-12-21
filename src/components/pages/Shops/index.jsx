@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { XMarkIcon } from '@heroicons/react/20/solid'
+import AisleBanner from '../../shared/AisleBanner'
 import ShopCard from '../../shared/ShopCard'
 import { Button } from '../../ui'
 import { useMeta } from '../../../context/meta'
@@ -45,22 +46,29 @@ const Shops = () => {
   const labelFor = (source, value) => source.find(item => item.value === value)?.label
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <h1 className="rule-accent font-display text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
-          {q ? t('Shops.MatchingQuery', { query: q }) : t('Shops.OnPlaza')}
-        </h1>
-
-        {q && (
+    <>
+      <AisleBanner
+        title={q ? t('Shops.MatchingQuery', { query: q }) : t('Shops.OnPlaza')}
+        body={t('Shops.Intro')}
+        action={q ? (
           <Link
             to="/shops"
-            className="flex items-center gap-1.5 rounded-pz-sm border border-line-strong px-3 py-1.5 text-[13px] font-medium text-muted transition-colors hover:border-ink hover:text-ink"
+            className="flex items-center gap-1.5 rounded-pz-sm border border-line-strong bg-surface px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:border-ink"
           >
             <XMarkIcon className="size-4" />
             {t('Shops.ClearSearch')}
           </Link>
+        ) : (
+          <Button.Action as={Link} to="/sell/shop" variant="outline" color="neutral">
+            {t('Header.Account.RequestShop')}
+          </Button.Action>
         )}
-      </div>
+      />
+
+    <div className="shell py-8 sm:py-10">
+      {!loading && list.length > 0 && (
+        <p className="tabular mb-5 text-sm font-medium text-ink">{t('Shops.Count', { count: list.length })}</p>
+      )}
 
       {loading ? (
         <Skeleton />
@@ -87,6 +95,7 @@ const Shops = () => {
         </div>
       )}
     </div>
+    </>
   )
 }
 

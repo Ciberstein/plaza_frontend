@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
-import { MapPinIcon, TruckIcon } from '@heroicons/react/20/solid'
+import { ChevronLeftIcon, MapPinIcon, TruckIcon } from '@heroicons/react/20/solid'
 import { Button, ShopLogo } from '../../ui'
 import { useMeta } from '../../../context/meta'
 import ListingCard from '../../shared/ListingCard'
@@ -9,6 +9,7 @@ import products from '../../../services/products.services'
 import shops from '../../../services/shops.services'
 import { useResource } from '../../../hooks/useResource'
 import { withShopShippingLabels } from '../../../utils/vocabulary'
+import { stallOf } from '../../../utils/avatar'
 
 // One fact about the shop: where it is, how it ships. Aliased inside the body
 // rather than renamed in the parameter list, because the lint rule that lets
@@ -71,32 +72,62 @@ const Shop = () => {
 
   const city = cities.find(c => c.value === shop.cityId)
   const delivery = withShopShippingLabels(t, rawShipping).find(s => s.value === shop.shipping)
+  const stall = stallOf(shop.slug ?? '', shop.name ?? '')
 
   return (
-    <div className="shell flex flex-col gap-8 py-8 sm:py-10">
-      <header className="flex flex-wrap items-start gap-5 sm:gap-7">
-        <ShopLogo shop={shop} size="lg" />
+    <>
+      {/* The shop front. Its awning is painted in the same two colours as the
+          stall that stands in for its logo, so a shop that has not uploaded
+          anything still looks like itself from the first pixel of the page. */}
+      <header className="border-b border-line bg-surface">
+        <div
+          aria-hidden
+          className="h-[6px]"
+          style={{
+            background: `repeating-linear-gradient(90deg, ${stall.ink} 0 1.25rem, ${stall.front} 1.25rem 2.5rem)`,
+          }}
+        />
 
-        <div className="min-w-0 grow">
-          <h1 className="font-display text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
-            {shop.name}
-          </h1>
+        <div className="shell py-8 sm:py-10">
+          <Link
+            to="/shops"
+            className="inline-flex items-center gap-0.5 text-[13px] font-medium text-muted transition-colors hover:text-ink"
+          >
+            <ChevronLeftIcon className="size-4" />
+            {t('Header.Nav.Shops')}
+          </Link>
 
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
-            {city && <Fact icon={MapPinIcon}>{city.label}, {city.subtitle}</Fact>}
-            {delivery && <Fact icon={TruckIcon}>{delivery.label}</Fact>}
+          <div className="mt-5 flex flex-wrap items-start gap-5 sm:gap-7">
+            <ShopLogo shop={shop} size="lg" className="border border-line" />
+
+            <div className="min-w-0 grow basis-72">
+              <h1 className="font-display text-3xl leading-tight font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+                {shop.name}
+              </h1>
+
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
+                {city && <Fact icon={MapPinIcon}>{city.label}, {city.subtitle}</Fact>}
+                {delivery && <Fact icon={TruckIcon}>{delivery.label}</Fact>}
+              </div>
+
+              {shop.description && (
+                <p className="mt-4 max-w-[65ch] text-[15px] leading-relaxed text-muted">
+                  {shop.description}
+                </p>
+              )}
+            </div>
           </div>
-
-          {shop.description && (
-            <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-muted">
-              {shop.description}
-            </p>
-          )}
         </div>
       </header>
 
+    <div className="shell flex flex-col gap-8 py-8 sm:py-10">
       <section>
-        <h2 className="rule-accent font-display text-xl font-semibold text-ink">{t('Shop.ProductsTitle')}</h2>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink">{t('Shop.ProductsTitle')}</h2>
+          {!loadingStock && (stock ?? []).length > 0 && (
+            <p className="tabular text-sm text-muted">{t('Shop.Count', { count: stock.length })}</p>
+          )}
+        </div>
 
         {loadingStock ? (
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" aria-hidden>
@@ -123,6 +154,7 @@ const Shop = () => {
         )}
       </section>
     </div>
+    </>
   )
 }
 

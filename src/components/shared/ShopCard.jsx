@@ -20,15 +20,15 @@ const ShopCard = ({ shop, cityLabel, categoryLabel, index = 0 }) => {
     <Link
       to={`/s/${shop.slug}`}
       style={{ '--i': index }}
-      className="rise-in group flex flex-col overflow-hidden rounded-pz border border-line bg-surface transition-[transform,border-color] duration-200 ease-pz hover:-translate-y-0.5 hover:border-line-strong"
+      className="rise-in group flex flex-col overflow-hidden rounded-pz border border-line bg-surface transition-colors duration-200 ease-pz hover:border-ink/35"
     >
       <ShopLogo shop={shop} size="fill" />
 
-      <span className="flex grow flex-col gap-1 border-t border-line p-3">
+      <span className="flex grow flex-col gap-1.5 border-t border-line p-3.5">
         <span className="line-clamp-2 font-display text-[15px] leading-snug font-semibold text-ink">
           {shop.name}
         </span>
-        {meta && <span className="mt-auto text-xs text-faint">{meta}</span>}
+        {meta && <span className="mt-auto truncate pt-1 text-xs text-muted">{meta}</span>}
       </span>
     </Link>
   )
