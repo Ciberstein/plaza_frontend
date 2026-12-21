@@ -163,8 +163,8 @@ const PropertyCard = ({ product, index = 0, state = 'active' }) => {
         )}
       </span>
 
-      <span className="flex grow flex-col gap-1 p-3">
-        <span className="tabular font-display text-lg leading-none font-semibold text-ink">
+      <span className="flex grow flex-col gap-1.5 border-t border-line p-3.5">
+        <span className="tabular font-display text-xl leading-none font-semibold tracking-tight text-ink">
           {formatRate(t, product)}
         </span>
 
@@ -185,7 +185,7 @@ const PropertyCard = ({ product, index = 0, state = 'active' }) => {
 
         <span className="line-clamp-2 text-sm leading-snug text-muted">{product.title}</span>
 
-        <span className="mt-auto pt-1.5 text-xs text-faint">{where}</span>
+        <span className="mt-auto truncate pt-1 text-xs text-muted">{where}</span>
       </span>
     </Link>
   )

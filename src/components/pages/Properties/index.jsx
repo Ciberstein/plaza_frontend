@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
+import AisleBanner from '../../shared/AisleBanner'
 import PropertyCard from '../../shared/PropertyCard'
 import { Button } from '../../ui'
 import Filters from './Filters'
@@ -116,18 +117,15 @@ const Properties = () => {
   const list = data ?? []
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <div className="max-w-prose">
-        <h1 className="rule-accent font-display text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
-          {t('Properties.Title')}
-        </h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-muted">{t('Properties.Intro')}</p>
-      </div>
-
-      <div className="mt-6">
+    <>
+      {/* The filters sit inside the band, as a white panel on the tint: for
+          this aisle the search is the page, and it should be the first thing
+          the eye lands on rather than something under a heading. */}
+      <AisleBanner title={t('Properties.Title')} body={t('Properties.Intro')}>
         <Filters params={filters} set={set} clear={clear} active={active} />
-      </div>
+      </AisleBanner>
 
+    <div className="shell py-8 sm:py-10">
       {/* Only offered when there is a map to offer. Without a key configured
           the toggle would lead to an apology. */}
       {MAP_ENABLED && mapsAvailable && (
@@ -190,7 +188,7 @@ const Properties = () => {
       {/* Only once there is something to count. "0 inmuebles" above an empty
           state says the same thing twice. */}
       {!loading && list.length > 0 && (
-        <p className="tabular mt-6 text-sm text-muted">
+        <p className="tabular text-sm font-medium text-ink">
           {t('Properties.Count', { count: list.length })}
         </p>
       )}
@@ -225,6 +223,7 @@ const Properties = () => {
         )}
       </div>
     </div>
+    </>
   )
 }
 

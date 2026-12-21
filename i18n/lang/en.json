@@ -505,6 +505,7 @@
   "Product.Service.Paused": "Whoever provides it has it paused right now.",
   "Product.Service.Quantity": "How many {{unit}}s?",
   "Services.Title": "Services on Plaza",
+  "Services.All": "All services",
   "Services.Intro": "People who work near you.",
   "Services.Empty.Title": "No services here yet",
   "Services.Empty.Body": "Be the first to offer yours.",

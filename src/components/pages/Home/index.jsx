@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { XMarkIcon } from '@heroicons/react/20/solid'
 import { ChatBubbleLeftRightIcon, ShieldCheckIcon, StarIcon } from '@heroicons/react/24/outline'
+import AisleBanner from '../../shared/AisleBanner'
+import CategoryRail from '../../shared/CategoryRail'
 import ListingCard from '../../shared/ListingCard'
 import { Button } from '../../ui'
 import { useLanguage } from '../../../context/language'
@@ -94,35 +96,6 @@ const Hero = ({ shots }) => {
 }
 
 /**
- * Top-level categories as a row to flick through.
- *
- * A scroll-snap rail rather than a wrapped grid: a marketplace has as many
- * categories as it has sellers' imaginations, and a row that wraps onto four
- * lines pushes the merchandise off the first screen.
- */
-const CategoryRail = ({ categories }) => {
-  const { t } = useTranslation()
-  if (!categories.length) return null
-
-  return (
-    <nav aria-label={t('Home.Categories.Label')} className="border-b border-line bg-surface">
-      <ul className="shell flex snap-x scroll-px-4 gap-2 overflow-x-auto md:scroll-px-6 py-3.5 [&::-webkit-scrollbar]:hidden">
-        {categories.map(category => (
-          <li key={category.slug} className="snap-start">
-            <Link
-              to={`/c/${category.slug}`}
-              className="block rounded-full border border-line-strong px-4 py-2 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
-            >
-              {category.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
-}
-
-/**
  * What the platform already does for a buyer, said once, plainly.
  *
  * Each line is a rule the system enforces, not a promise: questions live on the
@@ -209,23 +182,39 @@ const Home = ({ kind = 'good' }) => {
   const shots = list.filter(product => product.cover || product.images?.length)
   // Copied down to the two fields the rail reads, so what is handed to it
   // shares nothing with the list the aisle was worked out from.
-  const rail = withCategoryLabels(language, rawCategories, 'good')
+  const serviceFront = !filtered && aisle === 'service'
+  const rail = withCategoryLabels(language, rawCategories, isService ? 'service' : 'good')
     .map(({ slug, label }) => ({ slug, label }))
 
   const heading = q
     ? t('Home.ResultsFor', { query: q })
-    : categoryLabel ?? category ?? (isService ? t('Services.Title') : t('Home.EverythingForSale'))
+    : categoryLabel ?? category ?? (isService
+      ? t(serviceFront ? 'Services.All' : 'Services.Title')
+      : t('Home.EverythingForSale'))
 
   
   return (
     <>
       {storefront && <Hero shots={shots} />}
-      {storefront && <CategoryRail categories={rail} />}
+
+      {serviceFront && (
+        <AisleBanner
+          title={t('Services.Title')}
+          body={t('Services.Intro')}
+          action={(
+            <Button.Action as={Link} to="/sell" variant="outline" color="neutral">
+              {t('Services.Offer')}
+            </Button.Action>
+          )}
+        />
+      )}
+
+      {(storefront || serviceFront) && <CategoryRail categories={rail} />}
 
     <div id="listings" className="shell scroll-mt-32 py-8 sm:py-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
-          {createElement(storefront ? 'h2' : 'h1', { className: 'font-display text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl' }, heading)}
+          {createElement(storefront || serviceFront ? 'h2' : 'h1', { className: 'font-display text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl' }, heading)}
           {!loading && total > 0 && (
             <p className="tabular mt-1 text-sm text-muted">{t('Home.Count', { count: total })}</p>
           )}
