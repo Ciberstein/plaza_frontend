@@ -24,23 +24,21 @@ import { withCategoryLabels } from '../../utils/vocabulary'
 import members from '../../services/members.services'
 
 /**
- * The wordmark, sitting on the band rather than on the page.
- *
- * White on the brand green, with a hairline under it: on a solid field of
- * colour the mark does not need a second colour of its own, and giving it one
- * would put two brand colours in the same 26 pixels.
+ * The wordmark, in the brand blue on a white header, with the awning stripe
+ * under it. The same stripe runs across the top of the page, so the mark and
+ * the shop front are visibly one thing.
  */
 const Wordmark = () => {
   const { t } = useTranslation()
 
   return (
     <Link to="/" className="group shrink-0" aria-label={t('Header.Wordmark.Home')}>
-      <span className="block font-display text-[26px] leading-none font-extrabold tracking-[-0.03em] text-white">
+      <span className="block font-display text-[28px] leading-none font-extrabold tracking-[-0.04em] text-accent">
         Plaza
       </span>
       <span
         aria-hidden
-        className="mt-1.5 block h-0.75 w-full rounded-full bg-white/70 transition-transform duration-200 ease-pz group-hover:scale-x-105"
+        className="mt-1.5 block h-0.75 w-full rounded-full bg-accent transition-transform duration-200 ease-pz group-hover:scale-x-105"
       />
     </Link>
   )
@@ -97,12 +95,18 @@ const Search = () => {
     <form
       role="search"
       onSubmit={submit}
-      className="flex h-10 w-full items-center rounded-full bg-surface p-1">
+      className={clsx(
+        'flex h-11 w-full items-stretch rounded-pz-sm border border-line-strong bg-surface',
+        'transition-[border-color,box-shadow] duration-150',
+        'focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20',
+      )}
+    >
       <Listbox value={slug} onChange={next => go(next, q)}>
         <ListboxButton
           aria-label={t('Header.Search.InCategory', { category: label })}
-          className={clsx("flex cursor-pointer items-center gap-1 rounded-full px-4 text-sm h-full",
-            "transition-colors hover:bg-sunk hover:text-ink focus-visible:outline-accent"
+          className={clsx(
+            'flex cursor-pointer items-center gap-1 rounded-l-[5px] border-r border-line bg-sunk px-3.5 text-[13px] font-medium text-ink',
+            'transition-colors hover:bg-line focus-visible:outline-offset-0',
           )}
         >
           <span className="max-w-24 truncate sm:max-w-40">{label}</span>
@@ -138,13 +142,15 @@ const Search = () => {
         type="text"
         defaultValue={q}
         placeholder={t('Header.Search.Placeholder')}
-        className="min-w-0 grow bg-transparent px-3.5 py-2.5 text-sm text-ink placeholder:text-faint focus:outline-none"
+        className="min-w-0 grow bg-transparent px-4 text-sm text-ink placeholder:text-faint focus:outline-none"
       />
       <button
         type="submit"
         aria-label={t('Header.Search.Submit')}
-        className={clsx("rounded-full text-muted flex justify-center items-center h-full aspect-square",
-          "transition-colors hover:bg-sunk hover:text-ink focus-visible:outline-accent")}
+        className={clsx(
+          'flex w-12 items-center justify-center rounded-r-[5px] bg-accent text-on-accent',
+          'transition-colors hover:bg-accent-deep focus-visible:outline-offset-0',
+        )}
       >
         <MagnifyingGlassIcon className="size-5" />
       </button>
@@ -153,10 +159,8 @@ const Search = () => {
 }
 
 const link = clsx(
-  'flex items-center gap-2 whitespace-nowrap rounded-pz-sm p-1.5 cursor-pointer',
-  'text-sm font-medium text-white/90 transition-colors hover:bg-white/15 hover:text-white',
-  // The page-wide focus outline is green, which is invisible on the band.
-  'focus-visible:outline-white',
+  'flex items-center gap-2 whitespace-nowrap rounded-pz-sm px-2.5 py-1.5 cursor-pointer',
+  'text-sm font-medium text-ink transition-colors hover:bg-sunk',
 )
 
 const Account = () => {
@@ -200,10 +204,10 @@ const Account = () => {
 
   return (
     <Menu>
-      <MenuButton className={clsx(link, 'rounded-full! p-1! pr-4! h-10!')}>
+      <MenuButton className={clsx(link, 'h-11 rounded-full! border border-line p-1! pr-3.5! hover:border-line-strong')}>
         <Avatar account={account} size="sm" />
         <span className="hidden max-w-32 truncate sm:inline">{account.username}</span>
-        <ChevronDownIcon className="size-4 text-white/70" />
+        <ChevronDownIcon className="size-4 text-faint" />
       </MenuButton>
       <MenuItems
         anchor="bottom end"
@@ -268,13 +272,14 @@ const Account = () => {
   )
 }
 
+// Tabs, not buttons: the three aisles are places, and the one you are in has a
+// line under it the way an open tab does.
 const secondary = ({ isActive }) =>
   clsx(
-    'block whitespace-nowrap rounded-pz-sm px-2 py-1 text-[13px] transition-colors',
-    'focus-visible:outline-white',
+    'block whitespace-nowrap border-b-2 px-3 py-2.5 text-sm transition-colors',
     isActive
-      ? 'font-semibold text-white'
-      : 'text-white/70 hover:bg-white/10 hover:text-white',
+      ? 'border-accent font-semibold text-accent'
+      : 'border-transparent font-medium text-muted hover:text-ink',
   )
 
 /**
@@ -296,7 +301,7 @@ const Cart = () => {
   return (
     <NavLink
       to="/cart"
-      className={clsx(link, 'relative size-10 items-center justify-center rounded-full!')}
+      className={clsx(link, 'relative size-11 items-center justify-center rounded-full! p-0!')}
       aria-label={count ? t('Header.Cart.LabelWithCount', { count }) : t('Header.Cart.Label')}
     >
       <ShoppingBagIcon className="size-5" />
@@ -326,7 +331,7 @@ const LanguageSwitcher = () => {
     <Listbox value={language} onChange={setLanguage}>
       <ListboxButton
         aria-label={t('Header.Language.Label')}
-        className="flex cursor-pointer items-center gap-1 rounded-pz-sm px-2 py-1 text-[13px] font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-white"
+        className="flex cursor-pointer items-center gap-1.5 rounded-pz-sm px-2 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-sunk hover:text-ink"
       >
         <GlobeAltIcon className="size-4" />
         {current?.value.toUpperCase()}
@@ -354,30 +359,30 @@ const Header = () => {
   const { t } = useTranslation()
 
   return (
-    // Solid, and the brand colour, the way a marketplace header is: it is the
-    // one element on every page, so it is the one element that has to be
-    // recognisable before anything has loaded.
-    <header className="sticky top-0 z-40 bg-accent">
-      <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
+    // White, with the awning above it. A header that is a field of colour
+    // spends the brand on the biggest surface in the interface and leaves
+    // nothing for the buttons; this one is quiet so the one blue thing in the
+    // bar, the search button, is the first thing the eye lands on.
+    <header className="sticky top-0 z-40 border-b border-line bg-surface">
+      <div aria-hidden className="awning" />
+
+      <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-3.5">
         <Wordmark />
 
         <div className="order-3 w-full sm:order-0 sm:w-auto sm:max-w-3xl sm:grow">
           <Search />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <Account />
           <Cart />
         </div>
       </div>
 
-      {/* The same green a shade deeper. The categories moved into the search
-          bar, so this row is free for the handful of destinations that are not
-          a category and not an account setting. */}
-      <nav aria-label={t('Header.Nav.Sections')} className="bg-accent-deep">
-        <ul className="shell flex items-center gap-1 overflow-x-auto py-1.5 scrollbar-none [&::-webkit-scrollbar]:hidden">
-          {/* The two aisles, first and beside each other. Somebody looking for
-              a plumber and somebody looking for headphones want different
+      <nav aria-label={t('Header.Nav.Sections')} className="border-t border-line">
+        <ul className="shell flex items-center gap-1 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
+          {/* The three aisles, first and beside each other. Somebody looking
+              for a plumber and somebody looking for headphones want different
               halves of the site, and neither should have to find out that the
               other half exists by searching for it. `end` on the first, or
               every route would light it up. */}
@@ -390,7 +395,7 @@ const Header = () => {
           <li>
             <NavLink to="/properties" className={secondary}>{t('Common.Properties')}</NavLink>
           </li>
-          <li aria-hidden className="mx-1 h-4 w-px shrink-0 bg-white/25" />
+          <li aria-hidden className="mx-2 h-4 w-px shrink-0 bg-line-strong" />
           <li>
             <NavLink to="/shops" className={secondary}>{t('Header.Nav.Shops')}</NavLink>
           </li>

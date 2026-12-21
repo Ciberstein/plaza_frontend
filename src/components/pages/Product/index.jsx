@@ -53,7 +53,7 @@ const Gallery = ({ images, title }) => {
       <img
         src={current.url}
         alt={title}
-        className="aspect-square w-full rounded-pz border border-line bg-sunk object-cover"
+        className="aspect-square w-full rounded-pz border border-line bg-surface object-cover"
       />
 
       {images.length > 1 && (
@@ -357,10 +357,13 @@ const Product = () => {
 
   return (
     <div className="shell py-8 sm:py-10">
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
         <Gallery images={product.images ?? []} title={product.title} />
 
-        <div className="flex flex-col gap-6">
+        {/* Sticky on a wide screen: the photographs are long, the decision is not,
+            and the button should still be in reach when the last one is on
+            screen. Offset by the two rows of the header. */}
+        <div className="flex flex-col gap-5 lg:sticky lg:top-32 lg:self-start">
           <div>
             {product.condition && !isService && !isProperty && (
               <span className="text-sm text-muted">{t(`Product.Condition.${CONDITION_KEY[product.condition]}`)}</span>
@@ -370,22 +373,7 @@ const Product = () => {
               {product.title}
             </h1>
 
-            {/* A rate carries its unit, because "$45.000" is unreadable when
-                it could mean an hour or a week. */}
-            <p className="tabular mt-4 font-display text-4xl leading-none font-semibold text-ink">
-              {formatRate(t, product)}
-            </p>
-
-            {/* Nothing is on a shelf, so nothing is said about one. */}
-            {!isService && !isProperty && (
-              <p className="mt-2 text-sm text-muted">
-                {product.stock > 0
-                  ? t('Product.Stock.Available', { count: product.stock })
-                  : t('Product.Stock.NoneLeft')}
-              </p>
-            )}
-
-            {/* Beside the price, because it is the other half of what somebody
+            {/* Beside the title, because it is the other half of what somebody
                 is weighing up. Absent until anybody has rated it: five empty
                 stars read as a bad score rather than as no score. */}
             {product.rating?.count > 0 && (
@@ -397,9 +385,31 @@ const Product = () => {
             )}
           </div>
 
-          <Buy product={product} />
+          {/* The decision: price, what is left, and the way to act on it, in
+              one bordered box so none of the three can be missed on the way to
+              the others. A rate carries its unit, because "$45.000" is
+              unreadable when it could mean an hour or a week. */}
+          <div className="panel flex flex-col gap-5 p-5 sm:p-6">
+            <div>
+              <p className="tabular font-display text-4xl leading-none font-semibold tracking-tight text-ink">
+                {formatRate(t, product)}
+              </p>
 
-        <Seller product={product} />
+              {/* Nothing is on a shelf, so nothing is said about one. */}
+              {!isService && !isProperty && (
+                <p className="mt-2.5 text-sm text-muted">
+                  {product.stock > 0
+                    ? t('Product.Stock.Available', { count: product.stock })
+                    : t('Product.Stock.NoneLeft')}
+                </p>
+              )}
+            </div>
+
+            <Buy product={product} />
+          </div>
+
+
+          <Seller product={product} />
 
           {ways.length > 0 && (
             <section>

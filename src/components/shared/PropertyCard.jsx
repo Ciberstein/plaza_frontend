@@ -65,11 +65,11 @@ const PropertyCard = ({ product, index = 0, state = 'active' }) => {
       style={{ '--i': index }}
       className={clsx(
         'rise-in group relative flex flex-col overflow-hidden rounded-pz border border-line bg-surface',
-        'transition-all duration-300 ease-pz hover:border-line-strong hover:shadow-sm',
+        'transition-colors duration-200 ease-pz hover:border-ink/35',
         paused && 'opacity-70',
       )}
     >
-      <span className="relative block">
+      <span className="relative block overflow-hidden">
         {images[shot] ? (
           <img
             src={images[shot].url}
@@ -77,7 +77,7 @@ const PropertyCard = ({ product, index = 0, state = 'active' }) => {
             loading="lazy"
             // Wider than tall, unlike a product. A room photographed square is
             // a room with its ceiling and its floor cropped off.
-            className="aspect-4/3 w-full bg-sunk object-cover"
+            className="aspect-4/3 w-full bg-sunk object-cover transition-transform duration-500 ease-pz group-hover:scale-[1.03]"
           />
         ) : (
           <span className="flex aspect-4/3 w-full items-center justify-center bg-sunk text-faint">

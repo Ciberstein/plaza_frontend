@@ -85,17 +85,17 @@ const ProductCard = ({ product, index = 0, state = 'active' }) => {
       style={{ '--i': index }}
       className={clsx(
         'rise-in group relative flex flex-col overflow-hidden rounded-pz border border-line bg-surface',
-        'transition-all duration-300 ease-pz hover:border-line-strong hover:shadow-sm',
+        'transition-colors duration-200 ease-pz hover:border-ink/35',
         paused && 'opacity-70',
       )}
     >
-      <span className="relative block">
+      <span className="relative block overflow-hidden">
         {images[shot] ? (
           <img
             src={images[shot].url}
             alt=""
             loading="lazy"
-            className="aspect-square w-full bg-sunk object-cover"
+            className="aspect-square w-full bg-sunk object-cover transition-transform duration-500 ease-pz group-hover:scale-[1.03]"
           />
         ) : (
           // Nothing published should reach this, since a photo is required to
@@ -189,12 +189,12 @@ const ProductCard = ({ product, index = 0, state = 'active' }) => {
         )}
       </span>
 
-      <span className="flex grow flex-col gap-1 p-3">
-        <span className="tabular font-display text-lg leading-none font-semibold text-ink">
+      <span className="flex grow flex-col gap-1.5 border-t border-line p-3.5">
+        <span className="tabular font-display text-xl leading-none font-semibold tracking-tight text-ink">
           {formatRate(t, product)}
         </span>
 
-        <span className="line-clamp-2 text-sm leading-snug text-ink">{product.title}</span>
+        <span className="line-clamp-2 min-h-[2.5em] text-sm leading-snug text-ink/90">{product.title}</span>
 
         {/* Only once somebody has rated it. Five empty stars on every new
             listing would read as a bad score rather than as no score, and a
@@ -209,7 +209,7 @@ const ProductCard = ({ product, index = 0, state = 'active' }) => {
           />
         )}
 
-        <span className="mt-auto pt-1.5 text-xs text-faint">
+        <span className="mt-auto truncate pt-1 text-xs text-muted">
           {[seller, condition].filter(Boolean).join(' · ')}
         </span>
       </span>
