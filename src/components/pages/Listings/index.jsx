@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { PhotoIcon } from '@heroicons/react/24/outline'
 import { Button, Confirm } from '../../ui'
+import Console from '../../shared/Console'
 import { formatMoney } from '../../../utils/money'
 import { notify } from '../../../utils/notify'
 import products from '../../../services/products.services'
@@ -125,20 +126,12 @@ const Listings = () => {
   }
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-        <div className="max-w-prose">
-          <h1 className="rule-accent font-display text-3xl font-bold tracking-tight text-ink">
-            {t('Listings.Title')}
-          </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-muted">
-            {t('Listings.Intro')}
-          </p>
-        </div>
-        <Button.Action as={Link} to="/listings/new" size="sm">{t('Sell.Get.ListItem')}</Button.Action>
-      </div>
-
-      <div className="mt-8">
+    <Console
+      title={t('Listings.Title')}
+      intro={t('Listings.Intro')}
+      action={<Button.Action as={Link} to="/listings/new">{t('Sell.Get.ListItem')}</Button.Action>}
+    >
+      <div>
         {loading && !list ? (
           <div className="panel divide-y divide-line" aria-hidden>
             {Array.from({ length: 3 }, (_, i) => (
@@ -172,12 +165,12 @@ const Listings = () => {
                       <img
                         src={cover}
                         alt=""
-                        className="size-16 shrink-0 rounded-sm object-cover"
+                        className="size-20 shrink-0 rounded-pz-sm border border-line object-cover"
                       />
                     ) : (
                       // The missing photo is the most common reason publishing
                       // is refused, so the row says so before the seller tries.
-                      <span className="flex size-16 shrink-0 items-center justify-center rounded-pz bg-sunk text-faint">
+                      <span className="flex size-20 shrink-0 items-center justify-center rounded-pz-sm bg-sunk text-faint">
                         <PhotoIcon className="size-6" />
                       </span>
                     )}
@@ -248,7 +241,7 @@ const Listings = () => {
         onConfirm={remove}
         onCancel={() => setDeleting(null)}
       />
-    </div>
+    </Console>
   )
 }
 

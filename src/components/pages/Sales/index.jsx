@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { Avatar, Button, Confirm, Textarea } from '../../ui'
+import Console from '../../shared/Console'
 import Contact from '../../shared/Contact'
 import { useLanguage } from '../../../context/language'
 import { formatDate } from '../../../utils/date'
@@ -94,18 +95,10 @@ const Sales = () => {
   }
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <div className="max-w-prose">
-        <h1 className="rule-accent font-display text-3xl font-bold tracking-tight text-ink">
-          {t('Sales.Title')}
-        </h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-muted">
-          {t('Sales.Subtitle')}
-        </p>
-      </div>
+    <Console title={t('Sales.Title')} intro={t('Sales.Subtitle')}>
 
       {rows.length === 0 ? (
-        <div className="panel mt-8 flex flex-col items-center gap-4 px-6 py-16 text-center">
+        <div className="panel flex flex-col items-center gap-4 px-6 py-16 text-center">
           <h2 className="font-display text-xl font-semibold text-ink">{t('Sales.Empty.Title')}</h2>
           <p className="max-w-sm text-sm leading-relaxed text-muted">
             {t('Sales.Empty.Body')}
@@ -115,7 +108,7 @@ const Sales = () => {
           </Button.Action>
         </div>
       ) : (
-        <ul className="mt-8 flex flex-col gap-3">
+        <ul className="flex flex-col gap-3">
           {rows.map(sale => {
             const status = statusOf(t, sale.status)
             const working = busy === sale.id
@@ -228,7 +221,7 @@ const Sales = () => {
           onChange={event => setReason(event.target.value)}
         />
       </Confirm>
-    </div>
+    </Console>
   )
 }
 

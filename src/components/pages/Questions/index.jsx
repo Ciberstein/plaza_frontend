@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { PhotoIcon } from '@heroicons/react/24/outline'
 import { Button } from '../../ui'
+import Console from '../../shared/Console'
 import { AnswerForm, QuestionThread } from '../../shared/Questions'
 import questions from '../../../services/questions.services'
 import { useResource } from '../../../hooks/useResource'
@@ -92,13 +93,17 @@ const Questions = () => {
   }
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <h1 className="rule-accent font-display text-3xl font-bold tracking-tight text-ink">
-        {t('Questions.Inbox.Title')}
-      </h1>
+    <Console
+      title={t('Questions.Inbox.Title')}
+      intro={rows.length === 0
+        ? null
+        : waiting.length > 0
+          ? t('Questions.Inbox.Waiting', { count: waiting.length })
+          : t('Questions.Inbox.AllAnswered')}
+    >
 
       {rows.length === 0 ? (
-        <div className="panel mt-8 flex flex-col items-center gap-4 px-6 py-16 text-center">
+        <div className="panel flex flex-col items-center gap-4 px-6 py-16 text-center">
           <h2 className="font-display text-xl font-semibold text-ink">
             {t('Questions.Inbox.Empty.Title')}
           </h2>
@@ -111,14 +116,8 @@ const Questions = () => {
         </div>
       ) : (
         <>
-          <p className="mt-3 text-sm text-muted">
-            {waiting.length > 0
-              ? t('Questions.Inbox.Waiting', { count: waiting.length })
-              : t('Questions.Inbox.AllAnswered')}
-          </p>
-
           {waiting.length > 0 && (
-            <section className="mt-8">
+            <section>
               <Group rows={waiting} onAnswered={onAnswered} answerable />
             </section>
           )}
@@ -133,7 +132,7 @@ const Questions = () => {
           )}
         </>
       )}
-    </div>
+    </Console>
   )
 }
 

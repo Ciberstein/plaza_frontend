@@ -74,6 +74,7 @@
   "Shops.Count_other": "{{count}} businesses",
   "Shop.Count_one": "{{count}} listing",
   "Shop.Count_other": "{{count}} listings",
+  "Console.Nav": "Seller panel",
   "Shops.MatchingQuery": "Businesses matching “{{query}}”",
   "Shops.OnPlaza": "Businesses on Plaza",
   "Shops.ClearSearch": "Clear search",

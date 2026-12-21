@@ -74,6 +74,7 @@
   "Shops.Count_other": "{{count}} negocios",
   "Shop.Count_one": "{{count}} publicación",
   "Shop.Count_other": "{{count}} publicaciones",
+  "Console.Nav": "Panel del vendedor",
   "Shops.MatchingQuery": "Negocios que coinciden con “{{query}}”",
   "Shops.OnPlaza": "Negocios en Plaza",
   "Shops.ClearSearch": "Quitar búsqueda",

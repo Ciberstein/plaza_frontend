@@ -9,6 +9,7 @@ import {
 } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
 import { Button, Confirm } from '../../ui'
+import Console from '../../shared/Console'
 import { useLanguage } from '../../../context/language'
 import { notify } from '../../../utils/notify'
 import visits from '../../../services/visits.services'
@@ -232,15 +233,8 @@ const Visits = () => {
   const mine = tab === 'mine'
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <div className="max-w-prose">
-        <h1 className="rule-accent font-display text-3xl font-bold tracking-tight text-ink">
-          {t('Visits.Title')}
-        </h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-muted">{t('Visits.Intro')}</p>
-      </div>
-
-      <div className="mt-8 flex gap-6 border-b border-line">
+    <Console title={t('Visits.Title')} intro={t('Visits.Intro')}>
+      <div className="flex gap-6 border-b border-line">
         {tabButton('received', t('Visits.Tab.Received'))}
         {tabButton('mine', t('Visits.Tab.Mine'))}
       </div>
@@ -290,7 +284,7 @@ const Visits = () => {
         onConfirm={() => answer(declining, 'decline')}
         onCancel={() => setDeclining(null)}
       />
-    </div>
+    </Console>
   )
 }
 

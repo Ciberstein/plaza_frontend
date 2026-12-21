@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { UsersIcon } from '@heroicons/react/20/solid'
 import { Button, ShopLogo } from '../../ui'
+import Console from '../../shared/Console'
 import ShopMembers from '../../shared/ShopMembers'
 import { useMeta } from '../../../context/meta'
 import { notify } from '../../../utils/notify'
@@ -140,20 +141,12 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-        <div className="max-w-prose">
-          <h1 className="rule-accent font-display text-3xl font-bold tracking-tight text-ink">
-            {t('Dashboard.Title')}
-          </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-muted">
-            {t('Dashboard.Intro')}
-          </p>
-        </div>
-        <Button.Action as={Link} to="/sell/shop" size="sm">{t('Header.Account.RequestShop')}</Button.Action>
-      </div>
-
-      <div className="mt-8">
+    <Console
+      title={t('Dashboard.Title')}
+      intro={t('Dashboard.Intro')}
+      action={<Button.Action as={Link} to="/sell/shop">{t('Header.Account.RequestShop')}</Button.Action>}
+    >
+      <div>
         {loading ? (
           <div className="panel divide-y divide-line" aria-hidden>
             {Array.from({ length: 2 }, (_, i) => (
@@ -242,7 +235,7 @@ const Dashboard = () => {
           </ul>
         )}
       </div>
-    </div>
+    </Console>
   )
 }
 

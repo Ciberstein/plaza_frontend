@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Button, ShopLogo } from '../../ui'
+import Console from '../../shared/Console'
 import { useLanguage } from '../../../context/language'
 import { notify } from '../../../utils/notify'
 import members from '../../../services/members.services'
@@ -54,15 +55,8 @@ const Invitations = () => {
   }
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <div className="max-w-prose">
-        <h1 className="rule-accent font-display text-3xl font-bold tracking-tight text-ink">
-          {t('Invitations.Title')}
-        </h1>
-        <p className="mt-4 text-[15px] leading-relaxed text-muted">{t('Invitations.Body')}</p>
-      </div>
-
-      <div className="mt-8">
+    <Console title={t('Invitations.Title')} intro={t('Invitations.Body')}>
+      <div>
         {loading && !list ? (
           <div className="panel divide-y divide-line" aria-hidden>
             {Array.from({ length: 2 }, (_, i) => (
@@ -124,7 +118,7 @@ const Invitations = () => {
           </ul>
         )}
       </div>
-    </div>
+    </Console>
   )
 }
 
