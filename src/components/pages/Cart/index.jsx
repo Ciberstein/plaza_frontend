@@ -232,7 +232,7 @@ const Cart = () => {
 
           {/* Fixed beside the list on a wide screen, so the total and the
               button are never further away than the last line you changed. */}
-          <aside className="panel p-6 lg:sticky lg:top-32">
+          <aside className="panel p-6 lg:sticky lg:top-36">
             <h2 className="font-display text-lg font-semibold text-ink">{t('Cart.Summary.Title')}</h2>
 
             <dl className="tabular mt-5 flex flex-col gap-3 text-sm">

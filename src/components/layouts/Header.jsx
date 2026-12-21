@@ -7,8 +7,19 @@ import {
   MenuButton,
   MenuItem,
   MenuItems,
+  Popover,
+  PopoverButton,
+  PopoverPanel,
 } from '@headlessui/react'
-import { ChevronDownIcon, GlobeAltIcon, MagnifyingGlassIcon, ShoppingBagIcon } from '@heroicons/react/24/outline'
+import {
+  Bars3Icon,
+  ChevronDownIcon,
+  GlobeAltIcon,
+  HeartIcon,
+  MagnifyingGlassIcon,
+  ShoppingBagIcon,
+  UserIcon,
+} from '@heroicons/react/24/outline'
 import { CheckIcon } from '@heroicons/react/20/solid'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
@@ -95,16 +106,16 @@ const Search = () => {
       role="search"
       onSubmit={submit}
       className={clsx(
-        'flex h-11 w-full items-stretch rounded-pz-sm border border-line-strong bg-surface',
+        'flex h-12 w-full items-stretch rounded-pz-sm border-2 border-accent bg-surface',
         'transition-[border-color,box-shadow] duration-150',
-        'focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20',
+        'focus-within:ring-4 focus-within:ring-accent/15',
       )}
     >
       <Listbox value={slug} onChange={next => go(next, q)}>
         <ListboxButton
           aria-label={t('Header.Search.InCategory', { category: label })}
           className={clsx(
-            'flex cursor-pointer items-center gap-1 rounded-l-[5px] border-r border-line bg-sunk px-3.5 text-[13px] font-medium text-ink',
+            'flex cursor-pointer items-center gap-1 border-r border-line bg-sunk px-4 text-[13px] font-medium text-ink',
             'transition-colors hover:bg-line focus-visible:outline-offset-0',
           )}
         >
@@ -147,7 +158,7 @@ const Search = () => {
         type="submit"
         aria-label={t('Header.Search.Submit')}
         className={clsx(
-          'flex w-12 items-center justify-center rounded-r-[5px] bg-accent text-on-accent',
+          'flex w-14 items-center justify-center bg-accent text-on-accent',
           'transition-colors hover:bg-accent-deep focus-visible:outline-offset-0',
         )}
       >
@@ -199,14 +210,31 @@ const Account = () => {
   // the control does not flicker from "Sign in" to their name.
   if (!ready) return <span className={clsx(link, 'opacity-0')} aria-hidden>{t('Header.Account.SignIn')}</span>
 
-  if (!account) return <NavLink to="/access" className={link}>{t('Header.Account.SignIn')}</NavLink>
+  if (!account) {
+    return (
+      <NavLink to="/access" className={clsx(link, 'gap-2.5')}>
+        <span className="flex size-9 items-center justify-center rounded-full bg-accent-tint text-accent">
+          <UserIcon className="size-5" />
+        </span>
+        <span className="hidden text-left leading-tight lg:block">
+          <span className="block text-xs text-muted">{t('Footer.Nav.Account')}</span>
+          <span className="block text-sm font-semibold">{t('Header.Account.SignIn')}</span>
+        </span>
+      </NavLink>
+    )
+  }
 
   return (
     <Menu>
-      <MenuButton className={clsx(link, 'h-11 rounded-full! border border-line p-1! pr-3.5! hover:border-line-strong')}>
+      <MenuButton className={clsx(link, 'gap-2.5')}>
         <Avatar account={account} size="sm" />
-        <span className="hidden max-w-32 truncate sm:inline">{account.username}</span>
-        <ChevronDownIcon className="size-4 text-faint" />
+        <span className="hidden text-left leading-tight lg:block">
+          <span className="block text-xs text-muted">{t('Header.Hello')}</span>
+          <span className="flex max-w-32 items-center gap-1 text-sm font-semibold">
+            <span className="truncate">{account.username}</span>
+            <ChevronDownIcon className="size-3.5 shrink-0 text-faint" />
+          </span>
+        </span>
       </MenuButton>
       <MenuItems
         anchor="bottom end"
@@ -275,10 +303,10 @@ const Account = () => {
 // line under it the way an open tab does.
 const secondary = ({ isActive }) =>
   clsx(
-    'block whitespace-nowrap border-b-2 px-3 py-2.5 text-sm transition-colors',
+    'flex h-full items-center border-b-2 px-4 text-sm transition-colors',
     isActive
       ? 'border-accent font-semibold text-accent'
-      : 'border-transparent font-medium text-muted hover:text-ink',
+      : 'border-transparent font-medium text-ink/80 hover:text-accent',
   )
 
 /**
@@ -300,16 +328,19 @@ const Cart = () => {
   return (
     <NavLink
       to="/cart"
-      className={clsx(link, 'relative size-11 items-center justify-center rounded-full! p-0!')}
+      className={clsx(link, 'relative gap-2.5')}
       aria-label={count ? t('Header.Cart.LabelWithCount', { count }) : t('Header.Cart.Label')}
     >
-      <ShoppingBagIcon className="size-5" />
+      <span className="relative">
+        <ShoppingBagIcon className="size-6" />
 
-      {count > 0 && (
-        <span className="tabular absolute -top-0.5 -right-0.5 flex min-w-5 items-center justify-center rounded-full bg-info px-1 text-[11px] font-bold text-on-info">
-          {count > 99 ? '99+' : count}
-        </span>
-      )}
+        {count > 0 && (
+          <span className="tabular absolute -top-1.5 -right-2 flex min-w-5 items-center justify-center rounded-full bg-info px-1 text-[11px] font-bold text-on-info">
+            {count > 99 ? '99+' : count}
+          </span>
+        )}
+      </span>
+      <span className="hidden text-sm font-semibold xl:block">{t('Header.Cart.Label')}</span>
     </NavLink>
   )
 }
@@ -330,7 +361,7 @@ const LanguageSwitcher = () => {
     <Listbox value={language} onChange={setLanguage}>
       <ListboxButton
         aria-label={t('Header.Language.Label')}
-        className="flex cursor-pointer items-center gap-1.5 rounded-pz-sm px-2 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-sunk hover:text-ink"
+        className="flex cursor-pointer items-center gap-1.5 rounded-pz-sm px-2 py-1 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-white"
       >
         <GlobeAltIcon className="size-4" />
         {current?.value.toUpperCase()}
@@ -354,57 +385,215 @@ const LanguageSwitcher = () => {
   )
 }
 
+/**
+ * Saved listings, beside the basket and shown on the same condition: somebody
+ * who is not signed in has nothing saved, and a heart that leads to a sign-in
+ * screen is a button that promises something it cannot give.
+ */
+const Saved = () => {
+  const { t } = useTranslation()
+  const { account, ready } = useAuth()
+
+  if (!ready || !account) return null
+
+  return (
+    <NavLink to="/saved" className={clsx(link, 'gap-2.5')} aria-label={t('Header.Account.Saved')}>
+      <HeartIcon className="size-6" />
+      <span className="hidden text-sm font-semibold xl:block">{t('Header.Account.Saved')}</span>
+    </NavLink>
+  )
+}
+
+// The three aisles are separate trees, and a visitor browses one at a time, so
+// the menu offers them one at a time rather than as a wall of every category
+// Plaza has.
+const AISLES = [
+  { kind: 'good', label: 'Common.Products' },
+  { kind: 'service', label: 'Common.Services' },
+  { kind: 'property', label: 'Common.Properties' },
+]
+
+// Properties are browsed through their own filters, so a category there is a
+// filter value rather than a route.
+const hrefFor = (kind, slug) =>
+  kind === 'property' ? `/properties?category=${slug}` : `/c/${slug}`
+
+const MAX_CHILDREN = 6
+
+/**
+ * Every category, one click from anywhere.
+ *
+ * The search bar already scopes by category, but a shopper who does not know
+ * what they are looking for does not search, they walk the aisles. A menu is
+ * the aisles. It shows the children under each parent so that "Computadores"
+ * is reachable without first deciding that it lives under "Tecnología".
+ */
+const Categories = () => {
+  const { t } = useTranslation()
+  const { language } = useLanguage()
+  const { categories: raw } = useMeta()
+  const [kind, setKind] = useState('good')
+
+  const parents = withCategoryLabels(language, raw, kind)
+
+  return (
+    <Popover className="h-full">
+      <PopoverButton
+        className={clsx(
+          'flex h-full cursor-pointer items-center gap-2 bg-accent px-5 text-sm font-semibold text-on-accent',
+          'transition-colors hover:bg-accent-deep data-open:bg-accent-deep focus-visible:outline-offset-[-3px]',
+        )}
+      >
+        <Bars3Icon className="size-5" />
+        {t('Home.Categories.Label')}
+      </PopoverButton>
+
+      <PopoverPanel
+        transition
+        className="absolute inset-x-0 top-full z-50 border-b border-line bg-surface shadow-[0_24px_40px_-24px_hsl(var(--pz-shadow)/0.35)] transition duration-150 ease-out data-closed:-translate-y-1 data-closed:opacity-0"
+      >
+        {({ close }) => (
+          <div className="shell grid gap-8 py-7 lg:grid-cols-[13rem_minmax(0,1fr)]">
+            <ul className="flex gap-1 lg:flex-col" role="tablist" aria-label={t('Home.Categories.Label')}>
+              {AISLES.map(aisle => (
+                <li key={aisle.kind}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={kind === aisle.kind}
+                    onClick={() => setKind(aisle.kind)}
+                    className={clsx(
+                      'w-full cursor-pointer rounded-pz-sm px-3.5 py-2.5 text-left text-sm transition-colors',
+                      kind === aisle.kind
+                        ? 'bg-accent-tint font-semibold text-accent'
+                        : 'font-medium text-ink hover:bg-sunk',
+                    )}
+                  >
+                    {t(aisle.label)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            {parents.length === 0 ? (
+              <p className="text-sm text-muted">{t('Header.Categories.Empty')}</p>
+            ) : (
+              <div className="columns-2 gap-x-8 md:columns-3 xl:columns-4">
+                {parents.map(parent => (
+                  <section key={parent.slug} className="mb-6 break-inside-avoid">
+                    <h3 className="font-sans text-sm font-semibold text-ink">
+                      <Link
+                        to={hrefFor(kind, parent.slug)}
+                        onClick={() => close()}
+                        className="transition-colors hover:text-accent"
+                      >
+                        {parent.label}
+                      </Link>
+                    </h3>
+                    <ul className="mt-2 flex flex-col gap-1.5">
+                      {parent.children.slice(0, MAX_CHILDREN).map(child => (
+                        <li key={child.slug}>
+                          <Link
+                            to={hrefFor(kind, child.slug)}
+                            onClick={() => close()}
+                            className="text-[13px] text-muted transition-colors hover:text-accent"
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                      {parent.children.length > MAX_CHILDREN && (
+                        <li>
+                          <Link
+                            to={hrefFor(kind, parent.slug)}
+                            onClick={() => close()}
+                            className="text-[13px] font-medium text-link hover:underline"
+                          >
+                            {t('Header.Categories.SeeAll')}
+                          </Link>
+                        </li>
+                      )}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </PopoverPanel>
+    </Popover>
+  )
+}
+
+const utility = 'rounded-pz-sm px-2 py-1 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-white'
+
+/**
+ * Three bars, each with one job.
+ *
+ * The thin dark one is for what is about Plaza rather than about shopping: the
+ * directory of businesses, selling, the language. The white one is the work:
+ * where am I, what am I looking for, who am I, what have I picked. The last is
+ * where to walk, with every category behind a single button.
+ *
+ * Only the lower two stay on screen as the page scrolls. The dark bar carries
+ * nothing anyone needs mid-page, and keeping it fixed would give it a share of
+ * a phone's height for no return. It stays on phones, tagline aside, because
+ * the language switch and the way to sell live there and nowhere else.
+ */
 const Header = () => {
   const { t } = useTranslation()
 
   return (
-    // White. A header that is a field of colour
-    // spends the brand on the biggest surface in the interface and leaves
-    // nothing for the buttons; this one is quiet so the one blue thing in the
-    // bar, the search button, is the first thing the eye lands on.
-    <header className="sticky top-0 z-40 border-b border-line bg-surface">
-      <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-3.5">
-        <Wordmark />
+    <>
+      <div className="bg-accent-deep text-white">
+        <div className="shell flex h-9 items-center justify-between gap-6">
+          <p className="hidden text-xs text-white/80 sm:block">{t('Header.Utility.Tagline')}</p>
 
-        <div className="order-3 w-full sm:order-0 sm:w-auto sm:max-w-3xl sm:grow">
-          <Search />
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          <Account />
-          <Cart />
+          <nav aria-label={t('Header.Utility.Label')} className="ml-auto flex items-center gap-1">
+            <NavLink to="/shops" className={utility}>{t('Header.Nav.Shops')}</NavLink>
+            <NavLink to="/sell" className={utility}>{t('Common.SellOnPlaza')}</NavLink>
+            <span aria-hidden className="mx-1.5 h-3.5 w-px bg-white/25" />
+            <LanguageSwitcher />
+          </nav>
         </div>
       </div>
 
-      <nav aria-label={t('Header.Nav.Sections')} className="border-t border-line">
-        <ul className="shell flex items-center gap-1 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
-          {/* The three aisles, first and beside each other. Somebody looking
-              for a plumber and somebody looking for headphones want different
-              halves of the site, and neither should have to find out that the
-              other half exists by searching for it. `end` on the first, or
-              every route would light it up. */}
-          <li>
-            <NavLink to="/" end className={secondary}>{t('Common.Products')}</NavLink>
-          </li>
-          <li>
-            <NavLink to="/services" className={secondary}>{t('Common.Services')}</NavLink>
-          </li>
-          <li>
-            <NavLink to="/properties" className={secondary}>{t('Common.Properties')}</NavLink>
-          </li>
-          <li aria-hidden className="mx-2 h-4 w-px shrink-0 bg-line-strong" />
-          <li>
-            <NavLink to="/shops" className={secondary}>{t('Header.Nav.Shops')}</NavLink>
-          </li>
-          <li>
-            <NavLink to="/sell" className={secondary}>{t('Common.SellOnPlaza')}</NavLink>
-          </li>
-          <li className="ml-auto">
-            <LanguageSwitcher />
-          </li>
-        </ul>
-      </nav>
-    </header>
+      <header className="sticky top-0 z-40 border-b border-line bg-surface">
+        <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
+          <Wordmark />
+
+          <div className="order-3 w-full sm:order-0 sm:w-auto sm:max-w-3xl sm:grow">
+            <Search />
+          </div>
+
+          <div className="flex items-center gap-1">
+            <Account />
+            <Saved />
+            <Cart />
+          </div>
+        </div>
+
+        <nav aria-label={t('Header.Nav.Sections')} className="border-t border-line">
+          <div className="shell flex h-11 items-stretch">
+            <Categories />
+
+            {/* The three aisles, beside the menu that lists their contents.
+                `end` on the first, or every route would light it up. */}
+            <ul className="flex items-stretch overflow-x-auto [&::-webkit-scrollbar]:hidden">
+              <li className="flex">
+                <NavLink to="/" end className={secondary}>{t('Common.Products')}</NavLink>
+              </li>
+              <li className="flex">
+                <NavLink to="/services" className={secondary}>{t('Common.Services')}</NavLink>
+              </li>
+              <li className="flex">
+                <NavLink to="/properties" className={secondary}>{t('Common.Properties')}</NavLink>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+    </>
   )
 }
 

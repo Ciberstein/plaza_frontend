@@ -9,7 +9,6 @@ import products from '../../../services/products.services'
 import shops from '../../../services/shops.services'
 import { useResource } from '../../../hooks/useResource'
 import { withShopShippingLabels } from '../../../utils/vocabulary'
-import { stallOf } from '../../../utils/avatar'
 
 // One fact about the shop: where it is, how it ships. Aliased inside the body
 // rather than renamed in the parameter list, because the lint rule that lets
@@ -72,22 +71,11 @@ const Shop = () => {
 
   const city = cities.find(c => c.value === shop.cityId)
   const delivery = withShopShippingLabels(t, rawShipping).find(s => s.value === shop.shipping)
-  const stall = stallOf(shop.slug ?? '', shop.name ?? '')
 
   return (
     <>
-      {/* The shop front. Its awning is painted in the same two colours as the
-          stall that stands in for its logo, so a shop that has not uploaded
-          anything still looks like itself from the first pixel of the page. */}
+      {/* The shop front: logo, name and what the shop says about itself. */}
       <header className="border-b border-line bg-surface">
-        <div
-          aria-hidden
-          className="h-[6px]"
-          style={{
-            background: `repeating-linear-gradient(90deg, ${stall.ink} 0 1.25rem, ${stall.front} 1.25rem 2.5rem)`,
-          }}
-        />
-
         <div className="shell py-8 sm:py-10">
           <Link
             to="/shops"

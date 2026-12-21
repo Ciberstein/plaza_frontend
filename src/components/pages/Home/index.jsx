@@ -211,7 +211,7 @@ const Home = ({ kind = 'good' }) => {
 
       {(storefront || serviceFront) && <CategoryRail categories={rail} />}
 
-    <div id="listings" className="shell scroll-mt-32 py-8 sm:py-10">
+    <div id="listings" className="shell scroll-mt-36 py-8 sm:py-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
           {createElement(storefront || serviceFront ? 'h2' : 'h1', { className: 'font-display text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl' }, heading)}

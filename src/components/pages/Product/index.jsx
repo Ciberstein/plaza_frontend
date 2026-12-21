@@ -363,7 +363,7 @@ const Product = () => {
         {/* Sticky on a wide screen: the photographs are long, the decision is not,
             and the button should still be in reach when the last one is on
             screen. Offset by the two rows of the header. */}
-        <div className="flex flex-col gap-5 lg:sticky lg:top-32 lg:self-start">
+        <div className="flex flex-col gap-5 lg:sticky lg:top-36 lg:self-start">
           <div>
             {product.condition && !isService && !isProperty && (
               <span className="text-sm text-muted">{t(`Product.Condition.${CONDITION_KEY[product.condition]}`)}</span>
