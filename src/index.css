@@ -212,19 +212,6 @@ button {
   }
 }
 
-/* The awning. Alternating cobalt and white, the edge of a market stall's
-   canopy, and the only decoration in the interface: everything else is type,
-   photographs and hairlines. It is a single strip along the top of every page,
-   so it reads as the shop front rather than as ornament. */
-@utility awning {
-  height: 5px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--pz-accent) 0 1.25rem,
-    var(--pz-surface) 1.25rem 2.5rem
-  );
-}
-
 /* Cards enter as the answer arrives, in the order they will be read. The delay
    is set per card from the index; anything past the twelfth lands immediately
    rather than making the last row of a long grid wait. */

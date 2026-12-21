@@ -24,9 +24,8 @@ import { withCategoryLabels } from '../../utils/vocabulary'
 import members from '../../services/members.services'
 
 /**
- * The wordmark, in the brand blue on a white header, with the awning stripe
- * under it. The same stripe runs across the top of the page, so the mark and
- * the shop front are visibly one thing.
+ * The wordmark, in the brand blue on a white header, with a solid rule under
+ * it.
  */
 const Wordmark = () => {
   const { t } = useTranslation()
@@ -359,13 +358,11 @@ const Header = () => {
   const { t } = useTranslation()
 
   return (
-    // White, with the awning above it. A header that is a field of colour
+    // White. A header that is a field of colour
     // spends the brand on the biggest surface in the interface and leaves
     // nothing for the buttons; this one is quiet so the one blue thing in the
     // bar, the search button, is the first thing the eye lands on.
     <header className="sticky top-0 z-40 border-b border-line bg-surface">
-      <div aria-hidden className="awning" />
-
       <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-3.5">
         <Wordmark />
 

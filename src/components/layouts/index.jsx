@@ -55,11 +55,8 @@ export const Public = () => {
       </main>
 
       {/* The one dark band on the page, at the very bottom, where a page ends.
-          It is the same blue as the brand rather than a neutral black, so the
-          footer belongs to the same shop as the awning above it. */}
+          It is the same blue as the brand rather than a neutral black. */}
       <footer className="mt-16 bg-accent-deep text-white">
-        <div aria-hidden className="awning opacity-90" />
-
         <div className="shell grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-xs">
             <span className="block font-display text-2xl leading-none font-extrabold tracking-[-0.04em]">
