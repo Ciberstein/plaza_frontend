@@ -425,6 +425,16 @@ const PropertySummaryLine = ({ control }) => {
   }) || null
 }
 
+// The key for the word that names each status, shared with the list page so a
+// listing is called the same thing in both places.
+const STATUS_LABEL = {
+  draft: 'Listings.Status.Draft.Label',
+  active: 'Listings.Status.Published.Label',
+  paused: 'Listings.Status.Paused.Label',
+  out_of_stock: 'Listings.Status.OutOfStock.Label',
+  archived: 'Listings.Status.Archived.Label',
+}
+
 const Editor = () => {
   const { t } = useTranslation()
   const { id } = useParams()
@@ -905,18 +915,19 @@ const Editor = () => {
   if (loading) {
     return (
       <div className="shell py-8 sm:py-12" aria-hidden>
-        <div className="mx-auto max-w-2xl">
-          <div className="h-8 w-56 animate-pulse rounded-full bg-sunk" />
-          <div className="panel mt-7 h-128 animate-pulse" />
+        <div className="h-8 w-56 animate-pulse rounded-full bg-sunk" />
+        <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="panel h-128 animate-pulse" />
+          <div className="panel hidden h-56 animate-pulse lg:block" />
         </div>
       </div>
     )
   }
 
   return (
-    <div className="shell py-8 sm:py-12">
-      <div className="mx-auto flex max-w-2xl flex-col gap-6">
-        <div>
+    <>
+      <div className="border-b border-line bg-surface">
+        <div className="shell py-7">
           <Link
             to="/listings"
             className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
@@ -925,17 +936,29 @@ const Editor = () => {
             {t('Header.Account.YourListings')}
           </Link>
 
-          <h1 className="rule-accent mt-5 font-display text-3xl font-bold tracking-tight text-ink">
-            {id
-              ? t('Editor.EditTitle')
-              : isService ? t('Editor.PublishService') : t('Sell.Get.ListItem')}
-          </h1>
-        </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h1 className="font-display text-3xl leading-tight font-extrabold tracking-[-0.03em] text-ink">
+              {id
+                ? t('Editor.EditTitle')
+                : isService ? t('Editor.PublishService') : t('Sell.Get.ListItem')}
+            </h1>
 
+            {product && STATUS_LABEL[product.status] && (
+              <span className="rounded-pz-sm bg-sunk px-2.5 py-1 text-xs font-semibold text-muted">
+                {t(STATUS_LABEL[product.status])}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+    <div className="shell py-8 sm:py-10">
+      <div>
         {/* Folded sections rather than one long scroll. Each key carries its
             own problem flag so a section holding a refused field remounts open
             instead of hiding the reason the submit did nothing. */}
-        <form onSubmit={handleSubmit(save)} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit(save)} className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="flex min-w-0 flex-col gap-4">
           <Accordion
             key={`item-${problems.item}`}
             title={
@@ -1469,11 +1492,16 @@ const Editor = () => {
             />
           </Accordion>
 
-          <div className="flex flex-wrap gap-3">
+          </div>
+
+          {/* The actions, fixed beside the form on a wide screen: a long form
+              and a save button at its far end is a button nobody can find from
+              the section they are editing. */}
+          <aside className="panel flex flex-col gap-2.5 p-5 lg:sticky lg:top-36">
             {/* The submit, and so what Enter does, is the safe one. Nothing
                 reaches the square by pressing return in a text field. */}
             <Button.Action
-              type="submit"
+              type="submit" full
               variant={published ? 'solid' : 'outline'}
               color={published ? 'primary' : 'neutral'}
               loading={isSubmitting || busy}
@@ -1483,7 +1511,7 @@ const Editor = () => {
 
             {(!product || !['active', 'paused'].includes(product.status)) && (
               <Button.Action
-                type="button" disabled={busy}
+                type="button" full disabled={busy}
                 onClick={handleSubmit(values => save(values, { publish: true }))}
               >
                 {id ? t('Editor.SaveAndPublish') : t('Listings.Publish')}
@@ -1492,7 +1520,7 @@ const Editor = () => {
 
             {product && product.status !== 'archived' && (
               <Button.Action
-                type="button" variant="ghost" disabled={busy}
+                type="button" full variant="ghost" color="neutral" disabled={busy}
                 onClick={() => setArchiving(true)}
               >
                 {t('Listings.Archive')}
@@ -1501,14 +1529,13 @@ const Editor = () => {
 
             {product && (
               <Button.Action
-                type="button" variant="ghost" color="danger" disabled={busy}
-                className="ml-auto"
+                type="button" full variant="ghost" color="danger" disabled={busy}
                 onClick={() => setConfirming(true)}
               >
                 {t('Listings.Delete')}
               </Button.Action>
             )}
-          </div>
+          </aside>
         </form>
 
         {/* Neutral rather than red: archiving is a decision, not a loss, and
@@ -1536,6 +1563,7 @@ const Editor = () => {
         />
       </div>
     </div>
+    </>
   )
 }
 
