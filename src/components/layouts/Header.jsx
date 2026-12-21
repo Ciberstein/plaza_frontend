@@ -361,7 +361,7 @@ const LanguageSwitcher = () => {
     <Listbox value={language} onChange={setLanguage}>
       <ListboxButton
         aria-label={t('Header.Language.Label')}
-        className="flex cursor-pointer items-center gap-1.5 rounded-pz-sm px-2 py-1 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-white"
+        className="flex cursor-pointer items-center gap-1.5 rounded-pz-sm px-2 py-1 text-xs font-medium text-muted transition-colors hover:bg-sunk hover:text-ink"
       >
         <GlobeAltIcon className="size-4" />
         {current?.value.toUpperCase()}
@@ -440,8 +440,8 @@ const Categories = () => {
     <Popover className="h-full">
       <PopoverButton
         className={clsx(
-          'flex h-full cursor-pointer items-center gap-2 bg-accent px-5 text-sm font-semibold text-on-accent',
-          'transition-colors hover:bg-accent-deep data-open:bg-accent-deep focus-visible:outline-offset-[-3px]',
+          'flex h-full cursor-pointer items-center gap-2 pr-4 text-sm font-semibold text-ink',
+          'transition-colors hover:text-accent data-open:text-accent focus-visible:outline-offset-[-3px]',
         )}
       >
         <Bars3Icon className="size-5" />
@@ -525,75 +525,62 @@ const Categories = () => {
   )
 }
 
-const utility = 'rounded-pz-sm px-2 py-1 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-white'
+const utility = 'rounded-pz-sm px-2 py-1 text-xs font-medium text-muted transition-colors hover:bg-sunk hover:text-ink'
 
 /**
- * Three bars, each with one job.
+ * Two bars. The white one is the work: where am I, what am I looking for, who
+ * am I, what have I picked. The slim one under it is where to walk — every
+ * category behind one button, the three aisles beside it — and, off to the
+ * right, what is about Plaza rather than about shopping: the directory of
+ * businesses, selling, the language.
  *
- * The thin dark one is for what is about Plaza rather than about shopping: the
- * directory of businesses, selling, the language. The white one is the work:
- * where am I, what am I looking for, who am I, what have I picked. The last is
- * where to walk, with every category behind a single button.
- *
- * Only the lower two stay on screen as the page scrolls. The dark bar carries
- * nothing anyone needs mid-page, and keeping it fixed would give it a share of
- * a phone's height for no return. It stays on phones, tagline aside, because
- * the language switch and the way to sell live there and nowhere else.
+ * Both stay on screen as the page scrolls. The sell and directory links drop
+ * out on a phone, where the footer and the account menu carry them.
  */
 const Header = () => {
   const { t } = useTranslation()
 
   return (
-    <>
-      <div className="bg-accent-deep text-white">
-        <div className="shell flex h-9 items-center justify-between gap-6">
-          <p className="hidden text-xs text-white/80 sm:block">{t('Header.Utility.Tagline')}</p>
+    <header className="sticky top-0 z-40 border-b border-line bg-surface">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
+        <Wordmark />
 
-          <nav aria-label={t('Header.Utility.Label')} className="ml-auto flex items-center gap-1">
-            <NavLink to="/shops" className={utility}>{t('Header.Nav.Shops')}</NavLink>
-            <NavLink to="/sell" className={utility}>{t('Common.SellOnPlaza')}</NavLink>
-            <span aria-hidden className="mx-1.5 h-3.5 w-px bg-white/25" />
-            <LanguageSwitcher />
-          </nav>
+        <div className="order-3 w-full sm:order-0 sm:w-auto sm:max-w-3xl sm:grow">
+          <Search />
+        </div>
+
+        <div className="flex items-center gap-1">
+          <Account />
+          <Saved />
+          <Cart />
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-surface">
-        <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
-          <Wordmark />
+      <nav aria-label={t('Header.Nav.Sections')} className="border-t border-line">
+        <div className="shell flex h-10 items-stretch gap-2">
+          <Categories />
 
-          <div className="order-3 w-full sm:order-0 sm:w-auto sm:max-w-3xl sm:grow">
-            <Search />
-          </div>
+          {/* `end` on the first, or every route would light it up. */}
+          <ul className="flex items-stretch overflow-x-auto [&::-webkit-scrollbar]:hidden">
+            <li className="flex">
+              <NavLink to="/" end className={secondary}>{t('Common.Products')}</NavLink>
+            </li>
+            <li className="flex">
+              <NavLink to="/services" className={secondary}>{t('Common.Services')}</NavLink>
+            </li>
+            <li className="flex">
+              <NavLink to="/properties" className={secondary}>{t('Common.Properties')}</NavLink>
+            </li>
+          </ul>
 
-          <div className="flex items-center gap-1">
-            <Account />
-            <Saved />
-            <Cart />
+          <div className="ml-auto flex shrink-0 items-center gap-1">
+            <NavLink to="/shops" className={clsx(utility, 'hidden sm:block')}>{t('Header.Nav.Shops')}</NavLink>
+            <NavLink to="/sell" className={clsx(utility, 'hidden sm:block')}>{t('Common.SellOnPlaza')}</NavLink>
+            <LanguageSwitcher />
           </div>
         </div>
-
-        <nav aria-label={t('Header.Nav.Sections')} className="border-t border-line">
-          <div className="shell flex h-11 items-stretch">
-            <Categories />
-
-            {/* The three aisles, beside the menu that lists their contents.
-                `end` on the first, or every route would light it up. */}
-            <ul className="flex items-stretch overflow-x-auto [&::-webkit-scrollbar]:hidden">
-              <li className="flex">
-                <NavLink to="/" end className={secondary}>{t('Common.Products')}</NavLink>
-              </li>
-              <li className="flex">
-                <NavLink to="/services" className={secondary}>{t('Common.Services')}</NavLink>
-              </li>
-              <li className="flex">
-                <NavLink to="/properties" className={secondary}>{t('Common.Properties')}</NavLink>
-              </li>
-            </ul>
-          </div>
-        </nav>
-      </header>
-    </>
+      </nav>
+    </header>
   )
 }
 
