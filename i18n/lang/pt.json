@@ -396,6 +396,8 @@
   "Verify.ResendNotify": "Enviamos outro código.",
   "Verify.Confirm": "Confirmar",
   "Verify.SendAnother": "Enviar outro",
+  "Favourites.Count_one": "{{count}} anúncio salvo",
+  "Favourites.Count_other": "{{count}} anúncios salvos",
   "Favourites.Title": "Salvos",
   "Favourites.Empty.Title": "Ainda não há nada salvo",
   "Favourites.Empty.Body": "O coração em qualquer anúncio o mantém aqui. Ninguém é avisado de que você salvou.",

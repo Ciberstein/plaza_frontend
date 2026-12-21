@@ -396,6 +396,8 @@
   "Verify.ResendNotify": "We sent another code.",
   "Verify.Confirm": "Confirm",
   "Verify.SendAnother": "Send another",
+  "Favourites.Count_one": "{{count}} saved listing",
+  "Favourites.Count_other": "{{count}} saved listings",
   "Favourites.Title": "Saved",
   "Favourites.Empty.Title": "Nothing saved yet",
   "Favourites.Empty.Body": "The heart on any listing keeps it here. Nobody is told you saved it.",

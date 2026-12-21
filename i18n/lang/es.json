@@ -396,6 +396,8 @@
   "Verify.ResendNotify": "Te enviamos otro código.",
   "Verify.Confirm": "Confirmar",
   "Verify.SendAnother": "Enviar otro",
+  "Favourites.Count_one": "{{count}} publicación guardada",
+  "Favourites.Count_other": "{{count}} publicaciones guardadas",
   "Favourites.Title": "Guardados",
   "Favourites.Empty.Title": "Todavía no has guardado nada",
   "Favourites.Empty.Body": "El corazón en cualquier publicación la guarda aquí. A nadie se le avisa que la guardaste.",

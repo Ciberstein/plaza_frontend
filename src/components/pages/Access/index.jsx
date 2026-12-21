@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
+import clsx from 'clsx'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Button, Input } from '../../ui'
 import { useAuth } from '../../../context/auth'
@@ -60,44 +62,62 @@ const Access = ({ mode = 'login' }) => {
 
   return (
     <div className="shell py-8 sm:py-12">
-      <div className="mx-auto grid max-w-4xl overflow-hidden rounded-pz border border-line lg:grid-cols-[0.85fr_1fr]">
+      <div className="mx-auto grid max-w-4xl overflow-hidden rounded-pz border border-line shadow-[0_20px_40px_-28px_hsl(var(--pz-shadow)/0.4)] lg:grid-cols-[0.9fr_1fr]">
         {/* The one page in the app a person may land on before seeing anything
             else, so it is the one page that says what Plaza is.
 
             Below the form on a phone, beside it on a laptop. Someone who came
             here to sign in should not have to scroll past the pitch to reach
             the field they came for. */}
-        <aside className="order-last flex flex-col justify-between gap-8 bg-accent-tint p-7 sm:p-9 lg:order-first">
+        <aside className="order-last flex flex-col justify-between gap-10 bg-accent-deep p-7 text-white sm:p-10 lg:order-first">
           <div>
-            <span className="block font-display text-2xl leading-none font-extrabold tracking-[-0.03em] text-ink">
+            <Link to="/" className="block font-display text-3xl leading-none font-extrabold tracking-[-0.04em]">
               Plaza
-            </span>
-            <span
-              aria-hidden
-              className="mt-2 block h-[3px] w-16 rounded-full"
-              style={{
-                background:
-                  'repeating-linear-gradient(90deg, var(--pz-accent) 0 25%, var(--pz-link) 25% 50%)',
-              }}
-            />
+            </Link>
+            <p className="mt-8 max-w-[14ch] font-display text-4xl leading-[1.05] font-extrabold tracking-[-0.03em]">
+              {t('Home.Hero.Title')}
+            </p>
           </div>
 
           <ul className="flex flex-col gap-3.5">
             {WHAT_YOU_GET.map(line => (
-              <li key={line} className="text-[15px] leading-snug text-muted">
+              <li key={line} className="flex items-start gap-3 text-[15px] leading-snug text-white/85">
+                <CheckCircleIcon className="mt-px size-5 shrink-0 text-white/60" />
                 {line}
               </li>
             ))}
           </ul>
         </aside>
 
-        <div className="bg-surface p-7 sm:p-9">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
-            {creating ? t('Access.CreateTitle') : t('Header.Account.SignIn')}
+        <div className="bg-surface p-7 sm:p-10">
+          {/* Two tabs rather than a link at the bottom: they are the same
+              decision, and the one you are not on should be visible without
+              reading to the end of the form. */}
+          <div role="tablist" className="grid grid-cols-2 rounded-pz-sm bg-sunk p-1">
+            {[
+              { id: false, label: t('Header.Account.SignIn') },
+              { id: true, label: t('Access.CreateAccount') },
+            ].map(tab => (
+              <button
+                key={String(tab.id)}
+                type="button"
+                role="tab"
+                aria-selected={creating === tab.id}
+                onClick={() => setCreating(tab.id)}
+                className={clsx(
+                  'cursor-pointer rounded-[0.3rem] px-3 py-2 text-sm font-semibold transition-colors',
+                  creating === tab.id ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink',
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <h1 className="mt-7 font-display text-2xl font-bold tracking-tight text-ink">
+            {creating ? t('Access.CreateTitle') : t('Access.WelcomeBack')}
           </h1>
-          <p className="mt-1.5 text-sm text-muted">
-            {creating ? t('Access.CreateSubtitle') : t('Access.WelcomeBack')}
-          </p>
+          {creating && <p className="mt-1.5 text-sm text-muted">{t('Access.CreateSubtitle')}</p>}
 
           {/* Above the form and not below it: somebody who came here to look
               around rather than to sign in should find this before they start
@@ -176,17 +196,6 @@ const Access = ({ mode = 'login' }) => {
               {creating ? t('Access.CreateAccount') : t('Header.Account.SignIn')}
             </Button.Action>
           </form>
-
-          <p className="mt-6 border-t border-line pt-5 text-sm text-muted">
-            {creating ? t('Access.AlreadyHaveAccount') : t('Access.NewToPlaza')}{' '}
-            <button
-              type="button"
-              onClick={() => setCreating(c => !c)}
-              className="font-medium text-link hover:underline"
-            >
-              {creating ? t('Header.Account.SignIn') : t('Access.CreateOne')}
-            </button>
-          </p>
         </div>
       </div>
 

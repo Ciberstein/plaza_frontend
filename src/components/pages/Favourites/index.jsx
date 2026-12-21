@@ -34,7 +34,7 @@ const Favourites = () => {
   if (loading || !ready) {
     return (
       <div className="shell py-8 sm:py-10" aria-hidden>
-        <div className="h-9 w-48 animate-pulse rounded-full bg-sunk" />
+        <div className="h-10 w-48 animate-pulse rounded-full bg-sunk" />
         <div className={`${GRID} mt-8`}>
           {Array.from({ length: 5 }, (_, i) => (
             <div key={i} className="overflow-hidden rounded-pz border border-line bg-surface">
@@ -51,13 +51,21 @@ const Favourites = () => {
   }
 
   return (
-    <div className="shell py-8 sm:py-10">
-      <h1 className="rule-accent font-display text-3xl font-bold tracking-tight text-ink">
-        {t('Favourites.Title')}
-      </h1>
+    <>
+      <div className="border-b border-line bg-surface">
+        <div className="shell flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-8">
+          <h1 className="font-display text-3xl leading-tight font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+            {t('Favourites.Title')}
+          </h1>
+          {rows.length > 0 && (
+            <p className="tabular text-sm text-muted">{t('Favourites.Count', { count: rows.length })}</p>
+          )}
+        </div>
+      </div>
 
+    <div className="shell py-8 sm:py-10">
       {rows.length === 0 ? (
-        <div className="panel mt-8 flex flex-col items-center gap-4 px-6 py-16 text-center">
+        <div className="panel flex flex-col items-center gap-4 px-6 py-16 text-center">
           <h2 className="font-display text-xl font-semibold text-ink">{t('Favourites.Empty.Title')}</h2>
           <p className="max-w-sm text-sm leading-relaxed text-muted">
             {t('Favourites.Empty.Body')}
@@ -65,7 +73,7 @@ const Favourites = () => {
           <Button.Action as={Link} to="/" size="sm" className="mt-1">{t('Common.BrowsePlaza')}</Button.Action>
         </div>
       ) : (
-        <div className={`${GRID} mt-8`}>
+        <div className={GRID}>
           {rows.map((row, i) => (
             <ListingCard
               key={row.id}
@@ -85,6 +93,7 @@ const Favourites = () => {
         </div>
       )}
     </div>
+    </>
   )
 }
 
